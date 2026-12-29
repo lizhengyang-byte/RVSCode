@@ -31,5 +31,9 @@ dependencies = [
 ]
 
 [[package]]
+name = "rvscode-regex"
+version = "0.1.0"
+
+[[package]]
 name = "rvscode-text"
 version = "0.1.0"
