@@ -1,0 +1,34 @@
+   Compiling rvscode-config v0.1.0 (/home/user/Doubao/chats/38462512481503490/RVSCode/repo/crates/rvscode-config)
+    Finished `release` profile [optimized] target(s) in 1.57s
+     Running unittests src/lib.rs (target/release/build/rvscode-config/f0062a356044bba3/out/rvscode_config-f0062a356044bba3)
+
+running 3 tests
+test tests::eval_basic ... ok
+test tests::reject_bad_syntax ... ok
+test tests::ported_parser_cases ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/rvscode-text/9835ab8621e8d5a1/out/rvscode_text-9835ab8621e8d5a1)
+
+running 6 tests
+test tests::basic_insert_delete ... ok
+test tests::crlf_normalized ... ok
+test tests::surrogate_midpoint_snaps_on_edit ... ok
+test tests::undo_redo_roundtrip ... ok
+test tests::utf16_positions ... ok
+test tests::fuzz_100k_no_panic_invariants ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests rvscode_config
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rvscode_text
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

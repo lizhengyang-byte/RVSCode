@@ -1,0 +1,16 @@
+{
+  "baseline_commit": "ad79150669ec7bdb26575cddb46783b9c3595d87",
+  "baseline_date": "2026-12-29 07:33:09 +0000",
+  "dts_sha256": "2ed839b15a70a248cea4f01e88310a9d819f8a58ad6a07a1b5b33c09d8310d59",
+  "dts_lines": 21518,
+  "api_symbols": 758,
+  "api_members": 1678,
+  "api_events": 61,
+  "command_ids_extracted": 1102,
+  "contributes_keys": 59,
+  "contributes_base": 3,
+  "contributes_extension_points": 56,
+  "src_vs_ts_files": 8312,
+  "src_vs_ts_lines": 2707942,
+  "generated_at": "2026-12-29T21:02:00"
+}
