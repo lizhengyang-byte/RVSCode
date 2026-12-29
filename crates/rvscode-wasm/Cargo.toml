@@ -1,0 +1,12 @@
+[package]
+name = "rvscode-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+rvscode-config = { path = "../rvscode-config" }
+rvscode-regex = { path = "../rvscode-regex" }

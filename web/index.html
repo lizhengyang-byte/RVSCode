@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RVSCode Web 0.1.0</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="titlebar">
+  <span class="brand">RVSCode Web 0.1.0</span>
+  <input id="title-input" readonly value="RVSCode Web — 网页版（wasm 引擎：when 求值 / 正则 / UTF-16 统计）">
+  <button id="btn-open" title="打开本地文件夹">打开文件夹</button>
+  <button id="btn-new" title="新建文件">新建</button>
+  <button id="btn-save" title="Ctrl+S 保存">保存</button>
+  <button id="btn-palette" title="Ctrl+Shift+P">命令面板</button>
+</div>
+<div id="activity">
+  <button id="btn-side" title="切换侧栏 (Ctrl+B)">📁</button>
+  <button id="btn-find" title="查找/替换 (Ctrl+F)">🔍</button>
+  <button id="btn-when" title="when 表达式求值">⚙</button>
+  <button id="btn-theme" title="切换主题">◐</button>
+</div>
+<div id="sidebar">
+  <h3>资源管理器 · <span id="root-name">虚拟工作区</span></h3>
+  <div id="tree"></div>
+</div>
+<main>
+  <div id="tabs"></div>
+  <div id="editor-wrap"><textarea id="editor" spellcheck="false" wrap="off" placeholder="从左侧选择或新建文件开始编辑（Ctrl+P 快速打开，Ctrl+Shift+P 命令面板）"></textarea></div>
+  <div id="panel">
+    <div class="panel-row" id="panel-find">
+      <input type="text" id="find-q" placeholder="查找">
+      <input type="text" id="find-r" placeholder="替换为（支持 $1 捕获组）">
+      <label><input type="checkbox" id="find-re"> 正则</label>
+      <label><input type="checkbox" id="find-i"> Aa</label>
+      <label><input type="checkbox" id="find-m"> 多行</label>
+      <button class="btn" id="find-next">下一个</button>
+      <button class="btn" id="find-replace">替换</button>
+      <button class="btn" id="find-all">全部替换</button>
+      <button class="btn" id="find-close">关闭</button>
+      <button class="btn" id="panel-close" style="display:none">×</button>
+      <span id="find-info"></span>
+    </div>
+    <div id="panel-when" style="display:none">
+      <div class="panel-row">
+        <input type="text" id="when-expr" style="flex:1" placeholder="when 表达式，例如: editorTextFocus && editorLanguageId == rust">
+        <button class="btn" id="when-run">求值</button>
+        <button class="btn" id="when-close" onclick="document.getElementById('panel').style.display='none'">关闭</button>
+      </div>
+      <div class="panel-row"><textarea id="when-bind" placeholder="上下文键，每行一个 key=value，例如:
+editorTextFocus=true
+editorLanguageId=rust"></textarea></div>
+      <div id="when-out"></div>
+    </div>
+  </div>
+</main>
+<div id="statusbar">
+  <span id="status-left">-</span>
+  <span id="status-lang">-</span>
+  <span id="status-pos">-</span>
+  <span class="spacer"></span>
+  <span id="status-enc">-</span>
+  <span id="status-eng">-</span>
+</div>
+<div id="palette-overlay"><div id="palette"><input id="palette-input"><div id="palette-list"></div></div></div>
+<div id="toast"></div>
+<script>/*__WASM_B64__*/</script>
+<script src="app.js"></script>
+</body>
+</html>
