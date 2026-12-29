@@ -5,6 +5,7 @@ members = [
   "crates/rvscode-config",
   "crates/rvscode-core",
   "crates/rvscode-cli",
+  "crates/rvscode-api",
 ]
 
 [workspace.package]

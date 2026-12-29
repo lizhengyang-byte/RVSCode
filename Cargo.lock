@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "rvscode-api"
+version = "0.1.0"
+dependencies = [
+ "rvscode-text",
+]
+
+[[package]]
 name = "rvscode-cli"
 version = "0.1.0"
 dependencies = [

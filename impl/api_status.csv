@@ -1,4 +1,11 @@
 kind,name,parent,status
+interface,CancellationToken,vscode,tested
+class,CancellationTokenSource,vscode,tested
+class,Disposable,vscode,tested
+class,EventEmitter,vscode,tested
+class,Location,vscode,tested
 class,Position,vscode,tested
 class,Range,vscode,tested
 class,Selection,vscode,tested
+class,ThemeIcon,vscode,tested
+class,Uri,vscode,tested

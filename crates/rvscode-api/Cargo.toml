@@ -1,0 +1,8 @@
+[package]
+name = "rvscode-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rvscode-text = { path = "../rvscode-text" }
