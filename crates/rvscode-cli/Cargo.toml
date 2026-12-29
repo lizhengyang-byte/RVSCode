@@ -1,0 +1,14 @@
+[package]
+name = "rvscode-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rvscode"
+path = "src/main.rs"
+
+[dependencies]
+rvscode-text = { path = "../rvscode-text" }
+rvscode-config = { path = "../rvscode-config" }
+rvscode-core = { path = "../rvscode-core" }
