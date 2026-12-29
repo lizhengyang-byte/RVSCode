@@ -1,0 +1,18 @@
+RVSCode 0.1.0 Windows x64 实机运行记录（LISHANGRU，Windows）
+文件：rvscode.exe 1,690,624 字节 PE32+ x86-64；导入仅 Windows 系统 DLL（KERNEL32/USERENV/WS2_32/ntdll/bcryptprimitives/ucrt api-set）
+> rvscode.exe --version
+rvscode 0.1.0
+> rvscode.exe when "editorTextFocus && editorLanguageId == rust" editorTextFocus=true editorLanguageId=rust
+true
+> rvscode.exe run script.txt  (open notes.md / type hello world / move lineEnd / show / find world / replace world RVSCode / show / save / info)
+opened notes.md (language=markdown, lines=1)
+cursor=0:11
+hello world
+matches=1
+0:6->0:11
+replaced=1
+hello RVSCode
+saved notes.md
+path=notes.md language=markdown lines=1 version=4 dirty=false eol=Lf cursor=0:13
+exit=0
+落盘 notes.md 内容：hello RVSCode

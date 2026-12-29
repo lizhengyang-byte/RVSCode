@@ -37,3 +37,11 @@ version = "0.1.0"
 [[package]]
 name = "rvscode-text"
 version = "0.1.0"
+
+[[package]]
+name = "rvscode-wasm"
+version = "0.1.0"
+dependencies = [
+ "rvscode-config",
+ "rvscode-regex",
+]
