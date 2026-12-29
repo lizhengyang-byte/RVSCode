@@ -326,7 +326,7 @@ impl Range {
     }
     pub fn union(&self, other: &Range) -> Range {
         Range::new(
-            if self.start <= other.start { self.start } else { other.start },
+            if self.start <= other.start { other.start } else { self.start },
             if self.end >= other.end { self.end } else { other.end },
         )
     }
@@ -435,9 +435,6 @@ mod tests {
 
     #[test]
     fn undo_redo_roundtrip() {
-        let mut b = TextBuffer::new("abc\ndef");
-        b.apply_edit(Range { start: Position { line: 0, character: 1 }, end: Position { line: 0, character: 1 } }, "X");
-        let _ = b.text();
         let mut b = TextBuffer::new("abc\ndef");
         b.apply_edit(Range { start: Position { line: 0, character: 1 }, end: Position { line: 1, character: 2 } }, "XY\nZ");
         let after = b.text();
