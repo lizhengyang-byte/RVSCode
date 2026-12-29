@@ -326,7 +326,7 @@ impl Range {
     }
     pub fn union(&self, other: &Range) -> Range {
         Range::new(
-            if self.start <= other.start { other.start } else { self.start },
+            if self.start <= other.start { self.start } else { other.start },
             if self.end >= other.end { self.end } else { other.end },
         )
     }
