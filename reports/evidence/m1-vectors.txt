@@ -1,0 +1,15 @@
+# 基线测试向量抽取与回归证据（2026-12-29）
+# 基线：microsoft/vscode commit ad79150669ec7bdb26575cddb46783b9c3595d87
+extracted 33 parser vectors -> crates/rvscode-config/testdata/baseline_parser_vectors.tsv (ok=24 err=9)
+extracted 34 scanner vectors -> crates/rvscode-config/testdata/baseline_scanner_vectors.tsv
+# Rust 端回归（cargo test -p rvscode-config）:
+test tests::in_operators_from_baseline ... ok
+test tests::baseline_scanner_vectors ... ok
+test tests::baseline_parser_vectors ... ok
+test tests::eval_batch_from_baseline ... ok
+test tests::negation_from_baseline ... ok
+test tests::numeric_comparisons_from_baseline ... ok
+test tests::regex_eval_reports_unsupported ... ok
+test tests::strict_deserialize_rejects_bad_regex_and_syntax ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

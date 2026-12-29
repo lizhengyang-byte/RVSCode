@@ -1,1 +1,4 @@
 kind,name,parent,status
+class,Position,vscode,tested
+class,Range,vscode,tested
+class,Selection,vscode,tested

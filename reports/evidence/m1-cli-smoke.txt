@@ -1,0 +1,36 @@
+# CLI 冒烟（rvscode run，真实二进制）
+$ rvscode when 'editorTextFocus && editorLanguageId == rust' editorTextFocus=true editorLanguageId=rust
+true
+$ rvscode run <<脚本>>
+opened /tmp/tmp.n3MrzS1GPn/doc.rs (language=rust, lines=3)
+cursor=0:5
+cursor=0:6
+saved /tmp/tmp.n3MrzS1GPn/doc.rs
+alpha!
+beta
+undone
+path=/tmp/tmp.n3MrzS1GPn/doc.rs
+language=rust
+lines=3
+version=4
+dirty=true
+eol=Lf
+cursor=2:0
+selection=2:0->2:0
+selected_text=""
+matches=3
+0:0->0:1
+0:4->0:5
+1:3->1:4
+replaced=3
+AlphA
+betA
+--- disk after save ---
+alpha!
+beta
+--- commands ---
+cursorBottom	Cursor Bottom	when: editorTextFocus
+cursorDown	Cursor Down	when: editorTextFocus
+cursorLeft	Cursor Left	when: editorTextFocus
+cursorLineEnd	Cursor Line End	when: editorTextFocus
+cursorLineStart	Cursor Line Start	when: editorTextFocus
