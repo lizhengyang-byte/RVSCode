@@ -14,7 +14,7 @@
 | `crates/rvscode-core` | 内核装配：文档模型（多光标/选区/查找替换）、配置服务（默认/用户/工作区/文件夹/语言覆盖）、上下文键、命令注册表、键位解析（when/优先级/双弦）、Editor |
 | `crates/rvscode-cli` | 命令行 `rvscode`：`when` 求值、脚本化编辑（打开/编辑/撤销/保存/查找替换/键位分派）、`commands`/`keymap` |
 | `tools/` | M0 清单抽取、覆盖率统计、基线测试向量抽取（`port_baseline_tests.py`） |
-| `reports/m0/` | 基线摘要、命令/贡献点/API 底册、覆盖率报告 |
+| `reports/m0/` | 基线摘要、贡献点底册、覆盖率报告；`inventory_api.csv`、`inventory_commands.csv` 由 `tools/m0_extract_inventories.py` 就地生成（未随仓库分发） |
 | `reports/evidence/` | 测试原始输出、向量回归与 CLI 冒烟证据 |
 | `impl/` | API 实现台账与判定口径（见 `impl/README.md`） |
 
