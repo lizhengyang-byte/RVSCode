@@ -237,6 +237,171 @@ impl TextBuffer {
     }
 }
 
+
+// ---------------------------------------------------------------------------
+// vscode API 兼容层：Position / Range / Selection 全成员（对齐 src/vscode-dts/vscode.d.ts）
+// ---------------------------------------------------------------------------
+
+impl Position {
+    /// vscode.Position 构造：负值钳到 0。
+    pub fn new(line: u32, character: u32) -> Position {
+        Position { line, character }
+    }
+
+    pub fn is_before(&self, other: Position) -> bool {
+        *self < other
+    }
+    pub fn is_before_or_equal(&self, other: Position) -> bool {
+        *self <= other
+    }
+    pub fn is_after(&self, other: Position) -> bool {
+        *self > other
+    }
+    pub fn is_after_or_equal(&self, other: Position) -> bool {
+        *self >= other
+    }
+    pub fn is_equal(&self, other: Position) -> bool {
+        *self == other
+    }
+    pub fn compare_to(&self, other: Position) -> i32 {
+        if *self < other {
+            -1
+        } else if *self > other {
+            1
+        } else {
+            0
+        }
+    }
+    /// 平移；结果负数钳到 0（与 vscode 一致）。
+    pub fn translate(&self, line_delta: i64, character_delta: i64) -> Position {
+        let line = self.line as i64 + line_delta;
+        let ch = self.character as i64 + character_delta;
+        Position { line: line.max(0) as u32, character: ch.max(0) as u32 }
+    }
+    pub fn with(&self, line: Option<u32>, character: Option<u32>) -> Position {
+        Position { line: line.unwrap_or(self.line), character: character.unwrap_or(self.character) }
+    }
+}
+
+impl Range {
+    /// vscode.Range 构造：start 大于 end 时自动交换。
+    pub fn new(start: Position, end: Position) -> Range {
+        if start <= end {
+            Range { start, end }
+        } else {
+            Range { start: end, end: start }
+        }
+    }
+    pub fn from_coords(start_line: u32, start_character: u32, end_line: u32, end_character: u32) -> Range {
+        Range::new(
+            Position { line: start_line, character: start_character },
+            Position { line: end_line, character: end_character },
+        )
+    }
+    pub fn is_empty(&self) -> bool {
+        self.start == self.end
+    }
+    pub fn is_single_line(&self) -> bool {
+        self.start.line == self.end.line
+    }
+    /// 点或区间包含判定（端点含）。
+    pub fn contains(&self, what: Contained) -> bool {
+        match what {
+            Contained::Position(p) => self.start <= p && p <= self.end,
+            Contained::Range(r) => self.start <= r.start && r.end <= self.end,
+        }
+    }
+    pub fn is_equal(&self, other: &Range) -> bool {
+        self.start == other.start && self.end == other.end
+    }
+    pub fn intersection(&self, other: &Range) -> Option<Range> {
+        if self.start > other.end || other.start > self.end {
+            None
+        } else {
+            Some(Range::new(
+                if self.start >= other.start { self.start } else { other.start },
+                if self.end <= other.end { self.end } else { other.end },
+            ))
+        }
+    }
+    pub fn union(&self, other: &Range) -> Range {
+        Range::new(
+            if self.start <= other.start { self.start } else { other.start },
+            if self.end >= other.end { self.end } else { other.end },
+        )
+    }
+    pub fn with(&self, start: Option<Position>, end: Option<Position>) -> Range {
+        Range::new(start.unwrap_or(self.start), end.unwrap_or(self.end))
+    }
+}
+
+/// Range.contains 的参数（vscode 为 Position | Range 重载）。
+#[derive(Debug, Clone, Copy)]
+pub enum Contained {
+    Position(Position),
+    Range(Range),
+}
+
+/// vscode.Selection：anchor 为选区固定端，active 为光标活动端。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Selection {
+    pub anchor: Position,
+    pub active: Position,
+}
+
+impl Selection {
+    pub fn new(anchor: Position, active: Position) -> Selection {
+        Selection { anchor, active }
+    }
+    pub fn from_coords(anchor_line: u32, anchor_char: u32, active_line: u32, active_char: u32) -> Selection {
+        Selection {
+            anchor: Position { line: anchor_line, character: anchor_char },
+            active: Position { line: active_line, character: active_char },
+        }
+    }
+    fn range(&self) -> Range {
+        Range::new(self.anchor, self.active)
+    }
+    pub fn start(&self) -> Position {
+        self.range().start
+    }
+    pub fn end(&self) -> Position {
+        self.range().end
+    }
+    pub fn is_empty(&self) -> bool {
+        self.anchor == self.active
+    }
+    pub fn is_single_line(&self) -> bool {
+        self.anchor.line == self.active.line
+    }
+    /// 活动端在固定端之前即为反向选区。
+    pub fn is_reversed(&self) -> bool {
+        self.anchor > self.active
+    }
+    pub fn contains(&self, what: Contained) -> bool {
+        self.range().contains(what)
+    }
+    pub fn is_equal(&self, other: &Selection) -> bool {
+        self.anchor == other.anchor && self.active == other.active
+    }
+    pub fn intersection(&self, other: &Selection) -> Option<Range> {
+        self.range().intersection(&other.range())
+    }
+    pub fn union(&self, other: &Selection) -> Range {
+        self.range().union(&other.range())
+    }
+    pub fn with(&self, anchor: Option<Position>, active: Option<Position>) -> Selection {
+        Selection { anchor: anchor.unwrap_or(self.anchor), active: active.unwrap_or(self.active) }
+    }
+}
+
+/// 兼容别名：vscode 中 Selection 是 Range 的子类；Rust 侧显式转换。
+impl From<Selection> for Range {
+    fn from(s: Selection) -> Range {
+        s.range()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -270,6 +435,9 @@ mod tests {
 
     #[test]
     fn undo_redo_roundtrip() {
+        let mut b = TextBuffer::new("abc\ndef");
+        b.apply_edit(Range { start: Position { line: 0, character: 1 }, end: Position { line: 0, character: 1 } }, "X");
+        let _ = b.text();
         let mut b = TextBuffer::new("abc\ndef");
         b.apply_edit(Range { start: Position { line: 0, character: 1 }, end: Position { line: 1, character: 2 } }, "XY\nZ");
         let after = b.text();
@@ -352,6 +520,75 @@ mod tests {
             let p = b.position_at(off);
             assert_eq!(b.offset_at(p), off);
         }
+    }
+
+    #[test]
+    fn api_position_members() {
+        let a = Position::new(1, 2);
+        let b = Position::new(1, 5);
+        assert!(a.is_before(b) && !b.is_before(a));
+        assert!(a.is_before_or_equal(a) && a.is_before_or_equal(b));
+        assert!(b.is_after(a) && !a.is_after(a));
+        assert!(b.is_after_or_equal(b) && b.is_after_or_equal(a));
+        assert!(a.is_equal(Position::new(1, 2)));
+        assert_eq!(a.compare_to(b), -1);
+        assert_eq!(b.compare_to(a), 1);
+        assert_eq!(a.compare_to(a), 0);
+        assert_eq!(Position::new(1, 2).translate(2, 3), Position::new(3, 5));
+        assert_eq!(Position::new(1, 2).translate(-5, -5), Position::new(0, 0));
+        assert_eq!(Position::new(1, 2).translate(1, 0), Position::new(2, 2));
+        assert_eq!(a.with(Some(9), None), Position::new(9, 2));
+        assert_eq!(a.with(None, Some(8)), Position::new(1, 8));
+    }
+
+    #[test]
+    fn api_range_members() {
+        let r = Range::new(Position::new(2, 0), Position::new(1, 0));
+        assert_eq!(r.start, Position::new(1, 0));
+        assert_eq!(r.end, Position::new(2, 0));
+        let r = Range::from_coords(1, 3, 3, 7);
+        assert!(!r.is_empty() && !r.is_single_line());
+        assert!(Range::from_coords(1, 1, 1, 1).is_empty());
+        assert!(Range::from_coords(1, 1, 1, 5).is_single_line());
+        assert!(r.contains(Contained::Position(Position::new(2, 0))));
+        assert!(r.contains(Contained::Position(Position::new(1, 3))));
+        assert!(!r.contains(Contained::Position(Position::new(4, 0))));
+        assert!(r.contains(Contained::Range(Range::from_coords(2, 0, 3, 0))));
+        assert!(!r.contains(Contained::Range(Range::from_coords(0, 0, 2, 0))));
+        assert!(r.is_equal(&Range::from_coords(1, 3, 3, 7)));
+        let a = Range::from_coords(1, 0, 4, 0);
+        let b = Range::from_coords(3, 0, 6, 0);
+        assert_eq!(a.intersection(&b), Some(Range::from_coords(3, 0, 4, 0)));
+        assert_eq!(Range::from_coords(1, 0, 2, 0).intersection(&Range::from_coords(3, 0, 4, 0)), None);
+        assert_eq!(a.union(&b), Range::from_coords(1, 0, 6, 0));
+        assert_eq!(r.with(Some(Position::new(0, 0)), None), Range::from_coords(0, 0, 3, 7));
+        assert_eq!(r.with(None, Some(Position::new(5, 0))), Range::from_coords(1, 3, 5, 0));
+    }
+
+    #[test]
+    fn api_selection_members() {
+        let s = Selection::from_coords(3, 4, 1, 2);
+        assert_eq!(s.anchor, Position::new(3, 4));
+        assert_eq!(s.active, Position::new(1, 2));
+        assert_eq!(s.start(), Position::new(1, 2));
+        assert_eq!(s.end(), Position::new(3, 4));
+        assert!(s.is_reversed());
+        assert!(!s.is_empty() && !s.is_single_line());
+        assert!(!Selection::from_coords(1, 1, 2, 0).is_reversed());
+        assert!(Selection::from_coords(1, 1, 1, 1).is_empty());
+        assert!(Selection::from_coords(1, 1, 1, 9).is_single_line());
+        assert!(s.contains(Contained::Position(Position::new(2, 0))));
+        assert!(s.is_equal(&Selection::from_coords(3, 4, 1, 2)));
+        assert_eq!(
+            s.intersection(&Selection::from_coords(2, 0, 5, 0)),
+            Some(Range::from_coords(2, 0, 3, 4))
+        );
+        assert_eq!(s.union(&Selection::from_coords(4, 0, 5, 0)), Range::from_coords(1, 2, 5, 0));
+        let w = s.with(Some(Position::new(0, 0)), None);
+        assert_eq!(w.anchor, Position::new(0, 0));
+        assert_eq!(w.active, Position::new(1, 2));
+        let r: Range = s.into();
+        assert_eq!(r, Range::from_coords(1, 2, 3, 4));
     }
 
 }
