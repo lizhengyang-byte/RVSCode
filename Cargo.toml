@@ -1,6 +1,11 @@
 [workspace]
 resolver = "2"
-members = ["crates/rvscode-text", "crates/rvscode-config"]
+members = [
+  "crates/rvscode-text",
+  "crates/rvscode-config",
+  "crates/rvscode-core",
+  "crates/rvscode-cli",
+]
 
 [workspace.package]
 version = "0.1.0"
