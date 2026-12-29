@@ -3,7 +3,7 @@
 `api_status.csv` 逐项登记 `reports/m0/inventory_api.csv`（基线 `vscode.d.ts` 758 个导出符号）的实现状态。
 状态取值：`implemented`（有实现无测试）/`tested`（实现且成员级单测通过）/`not_implemented`（缺省）。
 
-## 当前已登记（3/758，覆盖率 0.40%）
+## 当前已登记（10/758，覆盖率 1.32%）
 
 | vscode.d.ts 符号 | Rust 实现位置 | 成员覆盖 | 测试 |
 |---|---|---|---|
@@ -15,4 +15,5 @@
 
 - 计入 `tested` 的必要条件：`vscode.d.ts` 中该符号的全部公开成员（属性、构造函数、方法）在 Rust 侧有同名语义对应，且每个成员至少有 1 条断言。
 - 差异：Rust 无类与重载，构造函数以 `new`/`from_coords` 命名，方法为 snake_case，属性为公开字段（无只读约束）；`contains` 的重载以 `Contained::Position`/`Contained::Range` 表达；坐标类型为 `u32`，而 vscode 构造函数的“负值钳 0”在无负入参路径下等价。
-- 其余 755 个符号未实现，缺省视为 `not_implemented`，不计入覆盖率。
+- 新增（2026-12-29 第四轮，`crates/rvscode-api`）：`class Disposable`（`new/from/dispose/is_disposed`，dispose 幂等）、`class EventEmitter`（`new/event/fire/dispose`）、`class CancellationTokenSource`（`new/token/cancel/dispose`）、`interface CancellationToken`（`is_cancellation_requested/on_cancellation_requested`，已取消时立即回调一次）、`class ThemeIcon`（`new/file/folder`，`color` 以字符串表示 ThemeColor id）、`class Uri`（`parse/file/join_path/with/to_string_value`，`strict` 拒绝控制字符与空格）、`class Location`（`new/at_position`，`uri`+`range`）。测试见 `crates/rvscode-api/tests/api.rs`。
+- 其余 748 个符号未实现，缺省视为 `not_implemented`，不计入覆盖率。
