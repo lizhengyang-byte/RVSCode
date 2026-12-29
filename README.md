@@ -2,38 +2,65 @@
 
 以 Rust 重写 VS Code（Code-OSS）的开源项目。目标：界面、编辑器内核、工作台用 Rust 实现；扩展宿主保留 Node.js 兼容运行时以承接扩展生态。
 
-**当前状态：M0 阶段，未达 1.0。** 已交付基线冻结、三张底册（API / 命令 / 贡献点）、两个可编译测试的 Rust 起步 crate。逐项验收结论见 [`docs/RVSCode-执行报告与验收结论-2026-12-29.md`](docs/RVSCode-执行报告与验收结论-2026-12-29.md)。
+**当前状态：M1 起步（本机可运行内核 + CLI），距 1.0 仍远。** 已有 4 个 crate、38 项测试全通过（`cargo test --release --workspace`）；when 子句引擎通过基线测试向量 parser 33/33、scanner 34/34；API 覆盖 3/758（0.40%）。逐项验收结论见 [`docs/RVSCode-执行报告与验收结论-2026-12-29.md`](docs/RVSCode-执行报告与验收结论-2026-12-29.md)（验收仍为**不通过**）。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
 | `docs/` | 总体实施方案、验收方案、执行报告与验收结论 |
-| `crates/rvscode-text` | 文本模型：UTF-16 位置映射、区间编辑、undo/redo，fuzz 10 万次 |
-| `crates/rvscode-config` | when 子句解析 / 规范化序列化 / 求值（部分） |
-| `tools/` | M0 清单抽取脚本、API 覆盖率统计器 |
-| `reports/m0/` | 基线摘要、覆盖率报告、贡献点清单（API 与命令清单由工具就地生成） |
-| `reports/evidence/` | 测试原始输出 |
-| `impl/` | API 实现台账（当前为空，覆盖率 0%） |
+| `crates/rvscode-text` | 文本模型：UTF-16 位置映射、区间编辑、undo/redo、fuzz 10 万次；vscode API 兼容 `Position`/`Range`/`Selection` 全成员 |
+| `crates/rvscode-config` | when 子句引擎：Scanner + Parser + 规范化（De Morgan、AND 分配、归约）+ 求值（真值、宽松相等、数值比较、`in`/`not in`）；基线向量测试 |
+| `crates/rvscode-core` | 内核装配：文档模型（多光标/选区/查找替换）、配置服务（默认/用户/工作区/文件夹/语言覆盖）、上下文键、命令注册表、键位解析（when/优先级/双弦）、Editor |
+| `crates/rvscode-cli` | 命令行 `rvscode`：`when` 求值、脚本化编辑（打开/编辑/撤销/保存/查找替换/键位分派）、`commands`/`keymap` |
+| `tools/` | M0 清单抽取、覆盖率统计、基线测试向量抽取（`port_baseline_tests.py`） |
+| `reports/m0/` | 基线摘要、命令/贡献点/API 底册、覆盖率报告 |
+| `reports/evidence/` | 测试原始输出、向量回归与 CLI 冒烟证据 |
+| `impl/` | API 实现台账与判定口径（见 `impl/README.md`） |
 
 基线：Code-OSS `main`，commit `ad79150669ec7bdb26575cddb46783b9c3595d87`（2026-12-29 冻结）。基线源码不随仓库分发。
 
 ## 构建与测试
 
 ```bash
-cargo test --release
+cargo test --release --workspace      # 38 项：text 9、config 8、core 17、cli 集成 4
+cargo build --release                 # 产出 target/release/rvscode
 ```
 
-预期：`rvscode-text` 6 项通过（含 fuzz 10 万次），`rvscode-config` 3 项通过，0 失败。Rust 2021，无第三方依赖。
+Rust 2021，无第三方依赖。
 
-## 再生 M0 底册
+## 运行 CLI
+
+```bash
+# when 子句求值
+target/release/rvscode when 'editorTextFocus && editorLanguageId == rust' editorTextFocus=true editorLanguageId=rust
+# -> true
+
+# 脚本化编辑（也可 rvscode run script.txt）
+printf 'open notes.md\nmove lineEnd\ntype !\nundo\ntype ?\nfind foo\nreplace foo bar\nsave\n' | target/release/rvscode run
+
+# 列出内置命令与默认键位
+target/release/rvscode commands
+target/release/rvscode keymap
+```
+
+脚本命令全集见 `rvscode --help`。
+
+## 再生 M0 底册与基线向量
 
 ```bash
 git clone --filter=blob:none --no-checkout --depth 1 https://github.com/microsoft/vscode.git vscode-src
 cd vscode-src && git sparse-checkout init --cone && git sparse-checkout set src/vs src/vscode-dts && git read-tree -mu HEAD && cd ..
 python3 tools/m0_extract_inventories.py vscode-src reports/m0
 python3 tools/api_coverage.py reports/m0/inventory_api.csv impl/api_status.csv reports/m0/cov_report.md
+python3 tools/port_baseline_tests.py vscode-src crates/rvscode-config/testdata/baseline_parser_vectors.tsv parser
+python3 tools/port_baseline_tests.py vscode-src crates/rvscode-config/testdata/baseline_scanner_vectors.tsv scanner
 ```
+
+## 已知边界（截至 2026-12-29）
+
+- `=~` 正则仅解析/序列化/规范化，求值未实现（无正则引擎，`EvalError::RegexUnsupported`）；`in`/`not in`、数值比较、`!`/De Morgan/AND 分配已实现。
+- 无 GUI 渲染、无扩展宿主、无 LSP/DAP/终端/SCM、无远程开发、无安装包与签名、无 Beta 外测。API 覆盖率 0.40%，验收结论仍为不通过。
 
 ## 许可证
 
