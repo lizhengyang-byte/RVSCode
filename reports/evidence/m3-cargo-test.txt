@@ -1,0 +1,129 @@
+   Compiling rvscode-config v0.1.0 (/home/user/Doubao/chats/38462512481503490/publish/crates/rvscode-config)
+   Compiling rvscode-core v0.1.0 (/home/user/Doubao/chats/38462512481503490/publish/crates/rvscode-core)
+   Compiling rvscode-cli v0.1.0 (/home/user/Doubao/chats/38462512481503490/publish/crates/rvscode-cli)
+     Running unittests src/lib.rs (target/release/build/rvscode-api/f227afef95b70f50/out/rvscode_api-f227afef95b70f50)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/api.rs (target/release/build/rvscode-api/6fa66f28814dc134/out/api-6fa66f28814dc134)
+
+running 6 tests
+test event_emitter_members ... ok
+test disposable_members ... ok
+test cancellation_members ... ok
+test theme_icon_members ... ok
+test location_members ... ok
+test uri_members ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/rvscode-cli/c335ce6de7a6f18f/out/rvscode-c335ce6de7a6f18f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/release/build/rvscode-cli/5035e5c3989bf6dc/out/cli-5035e5c3989bf6dc)
+
+running 4 tests
+test script_keymap_chord_override_and_config_layers ... ok
+test script_open_edit_undo_redo_save_roundtrip ... ok
+test script_error_stops_nonzero ... ok
+test when_subcommand_true_false_and_error ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+     Running unittests src/lib.rs (target/release/build/rvscode-config/f0062a356044bba3/out/rvscode_config-f0062a356044bba3)
+
+running 8 tests
+test tests::baseline_parser_vectors ... ok
+test tests::in_operators_from_baseline ... ok
+test tests::eval_batch_from_baseline ... ok
+test tests::negation_from_baseline ... ok
+test tests::numeric_comparisons_from_baseline ... ok
+test tests::regex_eval_reports_unsupported ... ok
+test tests::strict_deserialize_rejects_bad_regex_and_syntax ... ok
+test tests::baseline_scanner_vectors ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/rvscode-core/c964c19097427248/out/rvscode_core-c964c19097427248)
+
+running 17 tests
+test commands::tests::command_registry_basics ... ok
+test commands::tests::canonical_key_normalization ... ok
+test commands::tests::resolver_when_priority_and_overrides ... ok
+test config::tests::changed_keys_and_inspect ... ok
+test config::tests::literal_parsing ... ok
+test config::tests::precedence_default_user_workspace_folder_and_language ... ok
+test context::tests::evaluate_common_when_clauses ... ok
+test context::tests::literal_assignment ... ok
+test document::tests::cursor_moves_and_selection ... ok
+test document::tests::delete_left_right_handles_line_joins_and_emoji ... ok
+test document::tests::edit_insert_undo_redo_and_versions ... ok
+test document::tests::find_and_replace ... ok
+test document::tests::multi_cursor_insert ... ok
+test editor::tests::command_execution_and_precondition ... ok
+test editor::tests::dispatch_key_routes_through_when_condition ... ok
+test editor::tests::language_mapping ... ok
+test editor::tests::dirty_and_context_refresh_and_save_roundtrip ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/rvscode-regex/0852d708b4e45575/out/rvscode_regex-0852d708b4e45575)
+
+running 5 tests
+test tests::anchors_groups_boundaries_flags ... ok
+test tests::backtracking_repeat ... ok
+test tests::escapes_classes_quantifiers ... ok
+test tests::dot_newline_and_unicode ... ok
+test tests::js_common_patterns ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/rvscode-text/9835ab8621e8d5a1/out/rvscode_text-9835ab8621e8d5a1)
+
+running 9 tests
+test tests::api_range_members ... ok
+test tests::api_selection_members ... ok
+test tests::api_position_members ... ok
+test tests::basic_insert_delete ... ok
+test tests::crlf_normalized ... ok
+test tests::surrogate_midpoint_snaps_on_edit ... ok
+test tests::undo_redo_roundtrip ... ok
+test tests::utf16_positions ... ok
+test tests::fuzz_100k_no_panic_invariants ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests rvscode_api
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rvscode_config
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rvscode_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rvscode_regex
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rvscode_text
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
