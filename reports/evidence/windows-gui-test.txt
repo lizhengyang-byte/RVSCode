@@ -1,0 +1,16 @@
+RVSCode Windows GUI 实机运行验证（2026-12-30，LISHANGRU / Windows）
+环境：Windows（PowerShell），$env:TEMP\rvtest
+产物：rvscode-gui.exe 14,749,696 字节（PE32+ GUI 子系统，x86_64-pc-windows-gnu 交叉链接）
+步骤：
+1. Invoke-WebRequest 下载 rvscode-gui.exe，长度 14749696 与本地一致。
+2. Start-Process rvscode-gui.exe script.txt，等待 6 秒：
+   exited=False  hwnd=10227470  title=RVSCode GUI 0.1.0  ws=152MB
+3. EnumWindows 枚举该进程窗口：
+   10227470 vis=True rect=192,192,1810,1239 title=RVSCode GUI 0.1.0
+   10554714 vis=True rect=0,0,18,18（输入法辅助窗）
+4. PrintWindow(PW_RENDERFULLCONTENT) 抓取窗口 1618x1047：
+   ok=True，截图为 reports/evidence/gui-win-screenshot.png
+   画面确认：标题栏“RVSCode GUI 0.1.0”、菜单 File/Edit/View/Help、活动栏、Explorer 目录树、
+   script.txt 标签页、行号 1-9 的编辑区、状态栏（Ln 1, Col 1, UTF-16 0, Plain Text）。
+5. 结束进程。
+结论：Windows GUI exe 在本机可启动、出窗、加载参数文件并渲染，无闪退、无缺失 DLL 报错。

@@ -50,15 +50,15 @@ target/release/rvscode keymap
 |---|---|---|
 | Linux x64 | `cargo build --release --bin rvscode` | `target/release/rvscode --help` |
 | 桌面 GUI | `cargo build --release -p rvscode-gui`（Linux 需 X11/Wayland + OpenGL） | `./target/release/rvscode-gui [file]` |
-| Windows x64 | `rustup target add x86_64-pc-windows-gnu`；`cargo build --release --target x86_64-pc-windows-gnu --bin rvscode`，配 `-C linker=rust-lld`、`-C link-self-contained=yes` 及 mingw 运行库 `-L` | `rvscode.exe --help`（Windows 实机已验证） |
+| Windows x64 | `rustup target add x86_64-pc-windows-gnu`；`cargo build --release --target x86_64-pc-windows-gnu --bin rvscode -p rvscode-gui`，配 `-C linker=rust-lld`、`-C link-self-contained=yes` 及 mingw 运行库 `-L` | `rvscode.exe --help`（CLI）、`rvscode-gui.exe [file]`（GUI，均已在 Windows 实机验证） |
 | 网页版 | `rustup target add wasm32-unknown-unknown && cargo build --release --target wasm32-unknown-unknown -p rvscode-wasm && python3 web/build_web.py` | 浏览器打开 `web/rvscode-web.html`（单文件离线） |
 
-详见 `docs/RVSCode-第六轮记录-三端产物-2026-12-30.md`、`docs/RVSCode-第七轮记录-桌面GUI-2026-12-30.md`。
+详见 `docs/RVSCode-第六轮记录-三端产物-2026-12-30.md`、`docs/RVSCode-第七轮记录-桌面GUI-2026-12-30.md`、`docs/RVSCode-第八轮记录-WindowsGUI实机验证-2026-12-30.md`。
 
 ## 已知边界（截至 2026-12-30）
 
 - `=~` 正则仅解析/序列化/规范化；正则引擎已独立实现，但与 `rvscode-config` 的求值尚未接线。
-- 已有 Windows CLI exe / Linux CLI+GUI / 单文件网页版；仍无扩展宿主/Node 运行时、LSP/DAP/内嵌终端/SCM、远程开发、签名安装包、Beta 外测。API 覆盖率 1.32%，验收结论仍为不通过。
+- 已有 Windows CLI+GUI exe / Linux CLI+GUI / 单文件网页版；仍无扩展宿主/Node 运行时、LSP/DAP/内嵌终端/SCM、远程开发、签名安装包、Beta 外测。API 覆盖率 1.32%，验收结论仍为不通过。
 
 ## 许可证
 

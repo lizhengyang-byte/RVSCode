@@ -1,3 +1,4 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 //! RVSCode GUI 0.1.0 — 基于 eframe/egui 的桌面工作台（Rust 原生窗口）。
 //! 功能：菜单栏、活动栏、资源管理器、多标签编辑、查找/替换（regex crate）、
 //! 命令面板、when 表达式求值（rvscode-config）、状态栏（Ln/Col/UTF-16）、深浅主题。
