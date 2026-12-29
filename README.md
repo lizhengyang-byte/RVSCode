@@ -2,7 +2,7 @@
 
 以 Rust 重写 VS Code（Code-OSS）的开源项目。目标：界面、编辑器内核、工作台用 Rust 实现；扩展宿主保留 Node.js 兼容运行时以承接扩展生态。
 
-**当前状态：M1 起步（本机可运行内核 + CLI），距 1.0 仍远。** 已有 5 个 crate、44 项测试全通过（`cargo test --release --workspace`）；when 子句引擎通过基线测试向量 parser 33/33、scanner 34/34；API 覆盖 10/758（1.32%）。逐项验收结论见 [`docs/RVSCode-执行报告与验收结论-2026-12-29.md`](docs/RVSCode-执行报告与验收结论-2026-12-29.md)（验收仍为**不通过**）。
+**当前状态：M1 起步（本机可运行内核 + CLI），距 1.0 仍远。** 已有 6 个 crate、49 项测试全通过（`cargo test --release --workspace`）；when 子句引擎通过基线测试向量 parser 33/33、scanner 34/34；API 覆盖 10/758（1.32%）。逐项验收结论见 [`docs/RVSCode-执行报告与验收结论-2026-12-29.md`](docs/RVSCode-执行报告与验收结论-2026-12-29.md)（验收仍为**不通过**）。
 
 ## 目录
 
@@ -13,6 +13,7 @@
 | `crates/rvscode-config` | when 子句引擎：Scanner + Parser + 规范化（De Morgan、AND 分配、归约）+ 求值（真值、宽松相等、数值比较、`in`/`not in`）；基线向量测试 |
 | `crates/rvscode-core` | 内核装配：文档模型（多光标/选区/查找替换）、配置服务（默认/用户/工作区/文件夹/语言覆盖）、上下文键、命令注册表、键位解析（when/优先级/双弦）、Editor |
 | `crates/rvscode-api` | vscode.d.ts 兼容层：`Disposable`、`EventEmitter`、`CancellationToken`/`CancellationTokenSource`、`ThemeIcon`、`Uri`、`Location` 全成员 |
+| `crates/rvscode-regex` | 极简正则引擎（纯 std）：字面量、`.`、字符类、转义、分组/或、量词（贪婪回溯）、锚点、词边界，标志 `i`/`m`；尚未接入 `rvscode-config` 的 `=~` 求值 |
 | `crates/rvscode-cli` | 命令行 `rvscode`：`when` 求值、脚本化编辑（打开/编辑/撤销/保存/查找替换/键位分派）、`commands`/`keymap` |
 | `tools/` | M0 清单抽取、覆盖率统计、基线测试向量抽取（`port_baseline_tests.py`） |
 | `reports/m0/` | 基线摘要、贡献点底册、覆盖率报告；`inventory_api.csv`、`inventory_commands.csv` 由 `tools/m0_extract_inventories.py` 就地生成（未随仓库分发） |
@@ -24,7 +25,7 @@
 ## 构建与测试
 
 ```bash
-cargo test --release --workspace      # 44 项：text 9、config 8、core 17、api 6、cli 集成 4
+cargo test --release --workspace      # 49 项：text 9、config 8、core 17、api 6、regex 5、cli 集成 4
 cargo build --release                 # 产出 target/release/rvscode
 ```
 
@@ -60,7 +61,7 @@ python3 tools/port_baseline_tests.py vscode-src crates/rvscode-config/testdata/b
 
 ## 已知边界（截至 2026-12-29）
 
-- `=~` 正则仅解析/序列化/规范化，求值未实现（无正则引擎，`EvalError::RegexUnsupported`）；`in`/`not in`、数值比较、`!`/De Morgan/AND 分配已实现。
+- `=~` 正则仅解析/序列化/规范化；正则引擎已独立实现（`crates/rvscode-regex`，5 项单测，覆盖 JS 常用子集，未支持反向引用/环视/Unicode 属性类），但与 `rvscode-config` 的求值尚未接线（`EvalError::RegexUnsupported` 仍返回）；`in`/`not in`、数值比较、`!`/De Morgan/AND 分配已实现。
 - 无 GUI 渲染、无扩展宿主、无 LSP/DAP/终端/SCM、无远程开发、无安装包与签名、无 Beta 外测。API 覆盖率 1.32%，验收结论仍为不通过。
 
 ## 许可证
