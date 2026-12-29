@@ -1,8 +1,7 @@
 RVSCode Web 0.1.0 无头浏览器（Chromium/Playwright）实测输出
 文件：web/rvscode-web.html（单文件 294KB，内嵌 wasm 200,662 字节）
 eng: wasm 引擎就绪 rows: 4
-editor: fn main() {
-    let msg = "hel
+editor: fn main() {\n    let msg = "hel
 status: 行 5，列 1（共 4 行） | UTF-8 UTF-16 单元 70
 find: 已替换 2 处 editor has message: True
 when: true — true
