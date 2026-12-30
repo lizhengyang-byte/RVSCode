@@ -4,6 +4,7 @@
 //! `CancellationTokenSource`、`ThemeIcon`、`Uri`、`Location`。
 
 pub mod cancellation;
+pub mod data_classes;
 pub mod disposable;
 pub mod enums;
 pub mod event;
@@ -13,6 +14,7 @@ pub mod uri;
 pub mod values;
 
 pub use cancellation::{CancellationToken, CancellationTokenSource};
+pub use data_classes::*;
 pub use disposable::{Disposable, DisposableLike};
 pub use enums::*;
 pub use event::{Event, EventEmitter};
