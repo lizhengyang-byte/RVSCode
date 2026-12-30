@@ -129,3 +129,21 @@ fn script_error_stops_nonzero() {
     assert!(err3.contains("no file path"));
     let _ = err;
 }
+
+#[test]
+fn api_enum_subcommand() {
+    let out = Command::new(bin()).args(["api", "enums"]).output().unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    let txt = String::from_utf8_lossy(&out.stdout);
+    let lines: Vec<&str> = txt.lines().collect();
+    assert_eq!(lines.len(), 65);
+    assert!(lines[0].starts_with("TextEditorSelectionChangeKind\t3"));
+    assert!(lines.iter().any(|l| l.starts_with("EndOfLine\t2")));
+
+    let out = Command::new(bin()).args(["api", "enum", "EndOfLine"]).output().unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(String::from_utf8_lossy(&out.stdout), "LF\t1\nCRLF\t2\n");
+
+    let out = Command::new(bin()).args(["api", "enum", "Nope"]).output().unwrap();
+    assert_eq!(out.status.code(), Some(1));
+}

@@ -12,3 +12,4 @@ path = "src/main.rs"
 rvscode-text = { path = "../rvscode-text" }
 rvscode-config = { path = "../rvscode-config" }
 rvscode-core = { path = "../rvscode-core" }
+rvscode-api = { path = "../rvscode-api" }

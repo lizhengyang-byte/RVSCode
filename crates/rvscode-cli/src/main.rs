@@ -5,6 +5,7 @@
 //!   rvscode run [script-file]        # 缺省读标准输入
 //!   rvscode commands
 //!   rvscode keymap
+//!   rvscode api enums | enum <Name>
 //!   rvscode --version | --help
 
 use rvscode_core::{
@@ -30,6 +31,7 @@ fn main() {
         "run" => cmd_run(&args[1..]),
         "commands" => cmd_commands(),
         "keymap" => cmd_keymap(),
+        "api" => cmd_api(&args[1..]),
         other => {
             eprintln!("error: unknown subcommand '{}'", other);
             print_help();
@@ -47,6 +49,8 @@ fn print_help() {
     println!("  rvscode run [脚本文件]                          逐行执行脚本（缺省读 stdin）");
     println!("  rvscode commands                               列出内置命令");
     println!("  rvscode keymap                                 列出默认键位");
+    println!("  rvscode api enums                              列出 vscode.d.ts 全部枚举");
+    println!("  rvscode api enum <Name>                        列出指定枚举成员与判别值");
     println!("  rvscode --version");
     println!();
     println!("脚本命令（rvscode run）:");
@@ -457,4 +461,38 @@ fn parse_replace(rest: &str) -> Result<(String, String, bool), String> {
     let old = it.next().ok_or("replace 需要 old new")?.to_string();
     let new = it.next().ok_or("replace 需要 old new")?.trim().to_string();
     Ok((old, new, cs))
+}
+
+/// `api` 子命令：查询 vscode.d.ts 枚举实现（rvscode-api）。
+fn cmd_api(args: &[String]) -> i32 {
+    match args.first().map(|s| s.as_str()) {
+        Some("enums") => {
+            for n in rvscode_api::enum_names() {
+                println!("{}\t{}", n, rvscode_api::enum_members(n).map(|m| m.len()).unwrap_or(0));
+            }
+            0
+        }
+        Some("enum") => {
+            let Some(name) = args.get(1) else {
+                eprintln!("error: api enum <Name>");
+                return 2;
+            };
+            match rvscode_api::enum_members(name) {
+                Some(ms) => {
+                    for (k, v) in ms {
+                        println!("{}\t{}", k, v);
+                    }
+                    0
+                }
+                None => {
+                    eprintln!("error: unknown enum '{}'", name);
+                    1
+                }
+            }
+        }
+        _ => {
+            eprintln!("error: api enums | api enum <Name>");
+            2
+        }
+    }
 }
