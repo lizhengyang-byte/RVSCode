@@ -1,0 +1,9 @@
+RVSCode Windows CLI `api` 子命令实机验证（2026-12-30，LISHANGRU / Windows）
+产物：rvscode.exe 1,746,432 字节（x86_64-pc-windows-gnu，winlibs GCC 14.2.0 运行库）
+1. 下载后 --version → “rvscode 0.1.0”，exit=0。
+2. rvscode.exe api enums → 65 行；首两行：
+   TextEditorSelectionChangeKind	3
+   TextEditorCursorStyle	6
+3. rvscode.exe api enum EndOfLine → “LF\t1 / CRLF\t2”，exit=0。
+4. rvscode.exe api enum NoSuch → exit=1。
+注：先用 winlibs GCC 16.2.0 运行库链接的同一 exe 启动即 0xC00000FD 栈溢出；换回 14.2.0 后正常。
