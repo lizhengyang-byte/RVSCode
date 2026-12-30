@@ -3,7 +3,7 @@
 `api_status.csv` 逐项登记 `reports/m0/inventory_api.csv`（基线 `vscode.d.ts` 758 个导出符号）的实现状态。
 状态取值：`implemented`（有实现无测试）/`tested`（实现且成员级单测通过）/`not_implemented`（缺省）。
 
-## 当前已登记（105/758，覆盖率 13.85%）
+## 当前已登记（113/758，覆盖率 14.91%）
 
 | vscode.d.ts 符号 | Rust 实现位置 | 成员覆盖 | 测试 |
 |---|---|---|---|
@@ -18,4 +18,5 @@
 - 新增（2026-12-29 第四轮，`crates/rvscode-api`）：`class Disposable`（`new/from/dispose/is_disposed`，dispose 幂等）、`class EventEmitter`（`new/event/fire/dispose`）、`class CancellationTokenSource`（`new/token/cancel/dispose`）、`interface CancellationToken`（`is_cancellation_requested/on_cancellation_requested`，已取消时立即回调一次）、`class ThemeIcon`（`new/file/folder`，`color` 以字符串表示 ThemeColor id）、`class Uri`（`parse/file/join_path/with/to_string_value`，`strict` 拒绝控制字符与空格）、`class Location`（`new/at_position`，`uri`+`range`）。测试见 `crates/rvscode-api/tests/api.rs`。
 - 第九轮（2026-12-30）：`crates/rvscode-api/src/enums.rs`（由 `tools/gen_enums.py` 生成）覆盖全部 65 个 enum / 236 个成员；`crates/rvscode-api/src/values.rs` 覆盖 19 个值类（ThemeColor、CancellationError、DocumentHighlight、Color、ColorInformation、FoldingRange、NotebookRange、DebugAdapterServer、DebugAdapterNamedPipeServer、TestTag、TestCoverageCount、7 个 TabInput*、TelemetryTrustedValue）。测试见 `tests/enums.rs`、`tests/values.rs`。
 - 第十轮（2026-12-30）：`crates/rvscode-api/src/data_classes.rs` 新增 11 个数据类全成员——`TextEdit`（replace/insert/delete/setEndOfLine + newEol）、`MarkdownString`（appendText/appendMarkdown/appendCodeblock + 可选字段）、`Hover`、`DiagnosticRelatedInformation`、`Diagnostic`（含 `code` 字符串/数字/链接三态）、`DocumentLink`、`ColorPresentation`、`EvaluatableExpression`、`InlineValueText`、`InlineValueVariableLookup`、`InlineValueEvaluatableExpression`；测试 `crates/rvscode-api/tests/classes_round10.rs`（9 项）。
-- 其余 653 个符号未实现，缺省视为 `not_implemented`，不计入覆盖率。
+- 第十一轮（2026-12-30）：`crates/rvscode-api/src/hierarchy.rs` 新增 8 个符号层次类全成员——`SymbolInformation`（含两种构造重载）、`DocumentSymbol`（含 children）、`SelectionRange`、`LinkedEditingRanges`、`CallHierarchyItem`、`CallHierarchyIncomingCall`、`CallHierarchyOutgoingCall`、`TypeHierarchyItem`；测试 `crates/rvscode-api/tests/classes_round11.rs`（6 项）。
+- 其余 645 个符号未实现，缺省视为 `not_implemented`，不计入覆盖率。

@@ -104,3 +104,11 @@ class,EvaluatableExpression,vscode,tested
 class,InlineValueText,vscode,tested
 class,InlineValueVariableLookup,vscode,tested
 class,InlineValueEvaluatableExpression,vscode,tested
+class,SymbolInformation,vscode,tested
+class,DocumentSymbol,vscode,tested
+class,SelectionRange,vscode,tested
+class,LinkedEditingRanges,vscode,tested
+class,CallHierarchyItem,vscode,tested
+class,CallHierarchyIncomingCall,vscode,tested
+class,CallHierarchyOutgoingCall,vscode,tested
+class,TypeHierarchyItem,vscode,tested
