@@ -5,14 +5,18 @@
 
 pub mod cancellation;
 pub mod disposable;
+pub mod enums;
 pub mod event;
 pub mod location;
 pub mod theme_icon;
 pub mod uri;
+pub mod values;
 
 pub use cancellation::{CancellationToken, CancellationTokenSource};
 pub use disposable::{Disposable, DisposableLike};
+pub use enums::*;
 pub use event::{Event, EventEmitter};
 pub use location::Location;
 pub use theme_icon::ThemeIcon;
 pub use uri::{Uri, UriChange};
+pub use values::*;
