@@ -93,3 +93,14 @@ class,TabInputNotebook,vscode,tested
 class,TabInputNotebookDiff,vscode,tested
 class,TabInputTerminal,vscode,tested
 class,TelemetryTrustedValue,vscode,tested
+class,TextEdit,vscode,tested
+class,Hover,vscode,tested
+class,MarkdownString,vscode,tested
+class,Diagnostic,vscode,tested
+class,DiagnosticRelatedInformation,vscode,tested
+class,DocumentLink,vscode,tested
+class,ColorPresentation,vscode,tested
+class,EvaluatableExpression,vscode,tested
+class,InlineValueText,vscode,tested
+class,InlineValueVariableLookup,vscode,tested
+class,InlineValueEvaluatableExpression,vscode,tested
